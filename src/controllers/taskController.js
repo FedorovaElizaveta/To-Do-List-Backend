@@ -20,7 +20,7 @@ export const addTask = async (req, res) => {
 
 export const updateTask = async (req, res) => {
   const { id } = req.params;
-  const { text } = req.body;
+  const { text, completed } = req.body;
 
   const task = await prisma.task.findUnique({ where: { id } });
 
@@ -28,9 +28,17 @@ export const updateTask = async (req, res) => {
     res.status(404).json({ error: "Task not found" });
   }
 
+  const data = {};
+
+  if (text) data.text = text;
+  if (completed !== undefined) data.completed = completed;
+
+  if (Object.keys(data).length === 0)
+    res.status(400).json({ error: "No update data provided" });
+
   const updatedTask = await prisma.task.update({
     where: { id },
-    data: { text },
+    data,
   });
 
   res.status(200).json({
