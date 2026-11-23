@@ -5,8 +5,14 @@ const colors = {
   ORANGE: "orange",
   YELLOW: "yellow",
   GREEN: "green",
+  LIGHTBLUE: "lightblue",
   BLUE: "blue",
   PURPLE: "purple",
+  CORAL: "coral",
+  PINK: "pink",
+  BROWN: "brown",
+  GREY: "grey",
+  BEIGE: "beige",
 };
 
 export const getAllLists = async (req, res) => {

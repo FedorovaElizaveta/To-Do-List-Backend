@@ -1,7 +1,7 @@
 import { prisma } from "../config/db.js";
 
 export const addTask = async (req, res) => {
-  const { listId, text } = req.body;
+  const { listId, text, completed } = req.body;
 
   const list = await prisma.todoList.findUnique({ where: { id: listId } });
 
@@ -9,7 +9,11 @@ export const addTask = async (req, res) => {
     res.status(404).json({ error: "List not found" });
   }
 
-  const task = await prisma.task.create({ data: { listId, text } });
+  const completedStatus = completed !== undefined ? completed : false;
+
+  const task = await prisma.task.create({
+    data: { listId, text, completed: completedStatus },
+  });
 
   res.status(201).json({
     status: "201",
