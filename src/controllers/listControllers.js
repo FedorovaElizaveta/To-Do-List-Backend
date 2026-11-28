@@ -16,7 +16,10 @@ const colors = {
 };
 
 export const getAllLists = async (req, res) => {
-  const lists = await prisma.todoList.findMany({ include: { tasks: true } });
+  const lists = await prisma.todoList.findMany({
+    include: { tasks: { orderBy: { createdAt: "asc" } } },
+    orderBy: { createdAt: "asc" },
+  });
 
   if (lists.length === 0)
     res.status(404).json({ error: "No to-do lists found" });
